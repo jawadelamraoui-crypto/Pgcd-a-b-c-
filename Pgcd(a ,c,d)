@@ -1,0 +1,69 @@
+#include <stdio.h>
+#include <stdlib.h> // Pour la fonction abs()
+
+// Fonction pour calculer le PGCD de DEUX nombres (Algorithme d'Euclide)
+// Note : Le PGCD est toujours non négatif. On utilise abs pour gérer les entrées négatives.
+int pgcd_deux_nombres(int a, int b) {
+    // Prendre la valeur absolue des nombres pour le calcul
+    a = abs(a);
+    b = abs(b);
+
+    // L'algorithme d'Euclide
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+// Fonction pour calculer le PGCD de TROIS nombres
+int pgcd_trois_nombres(int a, int b, int c) {
+    // 1. Calculer le PGCD de b et c
+    int pgcd_bc = pgcd_deux_nombres(b, c);
+    
+    // 2. Calculer le PGCD de a et du résultat (pgcd_bc)
+    return pgcd_deux_nombres(a, pgcd_bc);
+}
+
+int main() {
+    int n1, n2, n3;
+    int resultat_pgcd;
+
+    printf("--- Calcul du PGCD de Trois Nombres ---\n");
+    
+    // 1. Demander à l'utilisateur d'entrer les trois nombres
+    printf("Veuillez entrer le premier nombre (n1) : ");
+    if (scanf("%d", &n1) != 1) {
+        printf("Erreur de saisie.\n");
+        return 1;
+    }
+
+    printf("Veuillez entrer le deuxieme nombre (n2) : ");
+    if (scanf("%d", &n2) != 1) {
+        printf("Erreur de saisie.\n");
+        return 1;
+    }
+
+    printf("Veuillez entrer le troisieme nombre (n3) : ");
+    if (scanf("%d", &n3) != 1) {
+        printf("Erreur de saisie.\n");
+        return 1;
+    }
+    
+    // Gérer le cas spécial où tous les nombres sont zéro
+    if (n1 == 0 && n2 == 0 && n3 == 0) {
+        printf("\nLe PGCD de (0, 0, 0) est mathematiquement indefini ou parfois pris comme 0.\n");
+        return 0;
+    }
+
+    // 2. Calculer le PGCD des trois nombres
+    resultat_pgcd = pgcd_trois_nombres(n1, n2, n3);
+
+    // 3. Afficher le résultat
+    printf("\n*** Resultat ***\n");
+    printf("Le PGCD de (%d, %d, %d) est : %d\n", n1, n2, n3, resultat_pgcd);
+    printf("----------------\n");
+
+    return 0;
+}
